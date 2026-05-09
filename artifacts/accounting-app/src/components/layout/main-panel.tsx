@@ -24,6 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Pencil, Trash2, Plus, TrendingUp, TrendingDown, ArrowRightLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/lib/i18n";
 
 type Actions = {
   addTransaction: (folderId: string, fileId: string, t: Omit<Transaction, "id" | "profit">) => void;
@@ -64,6 +65,7 @@ function ProfitCell({ value }: { value: number }) {
 }
 
 export function MainPanel({ folderId, file, actions }: Props) {
+  const { t } = useLang();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [form, setForm] = useState<FormData>(emptyForm());
@@ -91,12 +93,12 @@ export function MainPanel({ folderId, file, actions }: Props) {
 
   const validate = (): boolean => {
     const e: Partial<FormData> = {};
-    if (!form.name.trim()) e.name = "Name is required";
+    if (!form.name.trim()) e.name = t.nameRequired;
     const inc = parseFloat(form.income);
     const exp = parseFloat(form.expense);
-    if (isNaN(inc) || inc < 0) e.income = "Must be a non-negative number";
-    if (isNaN(exp) || exp < 0) e.expense = "Must be a non-negative number";
-    if (!form.date) e.date = "Date is required";
+    if (isNaN(inc) || inc < 0) e.income = t.mustBeNonNegative;
+    if (isNaN(exp) || exp < 0) e.expense = t.mustBeNonNegative;
+    if (!form.date) e.date = t.dateRequired;
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -118,10 +120,19 @@ export function MainPanel({ folderId, file, actions }: Props) {
     setDialogOpen(false);
   };
 
-  // Totals
-  const totalIncome = file.transactions.reduce((sum, t) => sum + t.income, 0);
-  const totalExpense = file.transactions.reduce((sum, t) => sum + t.expense, 0);
+  const totalIncome = file.transactions.reduce((sum, tx) => sum + tx.income, 0);
+  const totalExpense = file.transactions.reduce((sum, tx) => sum + tx.expense, 0);
   const totalProfit = totalIncome - totalExpense;
+
+  const tableHeaders = [
+    { key: "name", label: t.colName, alignEnd: false },
+    { key: "income", label: t.colIncome, alignEnd: false },
+    { key: "expense", label: t.colExpense, alignEnd: false },
+    { key: "profit", label: t.colProfit, alignEnd: false },
+    { key: "date", label: t.colDate, alignEnd: false },
+    { key: "description", label: t.colDescription, alignEnd: false },
+    { key: "actions", label: t.colActions, alignEnd: true },
+  ];
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
@@ -129,7 +140,7 @@ export function MainPanel({ folderId, file, actions }: Props) {
       <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-card shrink-0">
         <div>
           <h1 className="text-lg font-semibold text-foreground">{file.name}</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">{file.transactions.length} transaction{file.transactions.length !== 1 ? "s" : ""}</p>
+          <p className="text-xs text-muted-foreground mt-0.5">{t.transactions(file.transactions.length)}</p>
         </div>
         <Button
           onClick={openAdd}
@@ -138,7 +149,7 @@ export function MainPanel({ folderId, file, actions }: Props) {
           data-testid="button-add-transaction"
         >
           <Plus className="w-4 h-4" />
-          Add Transaction
+          {t.addTransaction}
         </Button>
       </div>
 
@@ -150,23 +161,23 @@ export function MainPanel({ folderId, file, actions }: Props) {
               <ArrowRightLeft className="w-6 h-6 text-primary/60" />
             </div>
             <div>
-              <p className="font-medium text-foreground">No transactions yet</p>
-              <p className="text-sm mt-1">Click "Add Transaction" to get started.</p>
+              <p className="font-medium text-foreground">{t.noTransactionsYet}</p>
+              <p className="text-sm mt-1">{t.noTransactionsHint}</p>
             </div>
           </div>
         ) : (
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-muted/80 backdrop-blur-sm z-10">
               <tr>
-                {["Name", "Income", "Expense", "Profit", "Date", "Description", "Actions"].map((h) => (
+                {tableHeaders.map((h) => (
                   <th
-                    key={h}
+                    key={h.key}
                     className={cn(
-                      "px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider border-b border-border whitespace-nowrap",
-                      h === "Actions" && "text-right"
+                      "px-4 py-3 text-start text-xs font-semibold text-muted-foreground uppercase tracking-wider border-b border-border whitespace-nowrap",
+                      h.alignEnd && "text-end"
                     )}
                   >
-                    {h}
+                    {h.label}
                   </th>
                 ))}
               </tr>
@@ -194,7 +205,7 @@ export function MainPanel({ folderId, file, actions }: Props) {
                         className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={() => openEdit(tx)}
                         data-testid={`button-edit-transaction-${tx.id}`}
-                        title="Edit"
+                        title={t.rename}
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </Button>
@@ -205,23 +216,23 @@ export function MainPanel({ folderId, file, actions }: Props) {
                             size="icon"
                             className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                             data-testid={`button-delete-transaction-${tx.id}`}
-                            title="Delete"
+                            title={t.delete}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Delete transaction?</AlertDialogTitle>
-                            <AlertDialogDescription>This will permanently remove "{tx.name}" from this ledger.</AlertDialogDescription>
+                            <AlertDialogTitle>{t.deleteTransactionTitle}</AlertDialogTitle>
+                            <AlertDialogDescription>{t.deleteTransactionDesc(tx.name)}</AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
                             <AlertDialogAction
                               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                               onClick={() => actions.deleteTransaction(folderId, file.id, tx.id)}
                             >
-                              Delete
+                              {t.delete}
                             </AlertDialogAction>
                           </AlertDialogFooter>
                         </AlertDialogContent>
@@ -236,22 +247,22 @@ export function MainPanel({ folderId, file, actions }: Props) {
       </div>
 
       {/* Totals bar */}
-      <div className="border-t border-border bg-muted/50 px-6 py-3 shrink-0 flex items-center gap-8">
+      <div className="border-t border-border bg-muted/50 px-6 py-3 shrink-0 flex items-center gap-8 flex-wrap">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-emerald-600" />
-          <span className="text-xs text-muted-foreground uppercase tracking-wide font-medium">Total Income</span>
+          <span className="text-xs text-muted-foreground uppercase tracking-wide font-medium">{t.totalIncome}</span>
           <span className="text-sm font-semibold text-emerald-600">${formatCurrency(totalIncome)}</span>
         </div>
         <div className="h-4 w-px bg-border" />
         <div className="flex items-center gap-2">
           <TrendingDown className="w-4 h-4 text-red-500" />
-          <span className="text-xs text-muted-foreground uppercase tracking-wide font-medium">Total Expense</span>
+          <span className="text-xs text-muted-foreground uppercase tracking-wide font-medium">{t.totalExpense}</span>
           <span className="text-sm font-semibold text-red-500">${formatCurrency(totalExpense)}</span>
         </div>
         <div className="h-4 w-px bg-border" />
         <div className="flex items-center gap-2">
           <ArrowRightLeft className={cn("w-4 h-4", totalProfit >= 0 ? "text-primary" : "text-red-500")} />
-          <span className="text-xs text-muted-foreground uppercase tracking-wide font-medium">Total Profit</span>
+          <span className="text-xs text-muted-foreground uppercase tracking-wide font-medium">{t.totalProfit}</span>
           <ProfitCell value={totalProfit} />
         </div>
       </div>
@@ -260,15 +271,15 @@ export function MainPanel({ folderId, file, actions }: Props) {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{editingTx ? "Edit Transaction" : "Add Transaction"}</DialogTitle>
+            <DialogTitle>{editingTx ? t.editTransaction : t.addTransaction}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label htmlFor="tx-name">Name <span className="text-destructive">*</span></Label>
+              <Label htmlFor="tx-name">{t.labelName} <span className="text-destructive">*</span></Label>
               <Input
                 id="tx-name"
                 data-testid="input-tx-name"
-                placeholder="e.g. Monthly salary"
+                placeholder={t.placeholderName}
                 value={form.name}
                 onChange={(e) => setForm(f => ({ ...f, name: e.target.value }))}
               />
@@ -277,7 +288,7 @@ export function MainPanel({ folderId, file, actions }: Props) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="tx-income">Income ($)</Label>
+                <Label htmlFor="tx-income">{t.labelIncome}</Label>
                 <Input
                   id="tx-income"
                   data-testid="input-tx-income"
@@ -291,7 +302,7 @@ export function MainPanel({ folderId, file, actions }: Props) {
                 {errors.income && <p className="text-xs text-destructive">{errors.income}</p>}
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="tx-expense">Expense ($)</Label>
+                <Label htmlFor="tx-expense">{t.labelExpense}</Label>
                 <Input
                   id="tx-expense"
                   data-testid="input-tx-expense"
@@ -308,12 +319,12 @@ export function MainPanel({ folderId, file, actions }: Props) {
 
             {/* Live profit preview */}
             <div className="rounded-md bg-muted px-4 py-2.5 flex items-center justify-between">
-              <span className="text-xs text-muted-foreground font-medium uppercase tracking-wide">Profit (auto)</span>
+              <span className="text-xs text-muted-foreground font-medium uppercase tracking-wide">{t.labelProfitAuto}</span>
               <ProfitCell value={(parseFloat(form.income) || 0) - (parseFloat(form.expense) || 0)} />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="tx-date">Date <span className="text-destructive">*</span></Label>
+              <Label htmlFor="tx-date">{t.labelDate} <span className="text-destructive">*</span></Label>
               <Input
                 id="tx-date"
                 data-testid="input-tx-date"
@@ -325,11 +336,13 @@ export function MainPanel({ folderId, file, actions }: Props) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="tx-description">Description <span className="text-muted-foreground text-xs">(optional)</span></Label>
+              <Label htmlFor="tx-description">
+                {t.labelDescription} <span className="text-muted-foreground text-xs">({t.optional})</span>
+              </Label>
               <Textarea
                 id="tx-description"
                 data-testid="input-tx-description"
-                placeholder="Additional notes..."
+                placeholder={t.placeholderNotes}
                 value={form.description}
                 onChange={(e) => setForm(f => ({ ...f, description: e.target.value }))}
                 rows={2}
@@ -339,9 +352,9 @@ export function MainPanel({ folderId, file, actions }: Props) {
           </div>
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setDialogOpen(false)}>{t.cancel}</Button>
             <Button onClick={handleSubmit} data-testid="button-submit-transaction">
-              {editingTx ? "Save Changes" : "Add Transaction"}
+              {editingTx ? t.saveChanges : t.addTransaction}
             </Button>
           </DialogFooter>
         </DialogContent>
