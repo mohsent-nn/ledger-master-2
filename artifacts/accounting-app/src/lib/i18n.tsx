@@ -6,6 +6,7 @@ export type Translations = {
   appName: string;
   langToggleLabel: string;
 
+  // Sidebar
   newFolder: string;
   folderNamePlaceholder: string;
   add: string;
@@ -15,7 +16,11 @@ export type Translations = {
   fileNamePlaceholder: string;
   noFoldersYet: string;
   noFoldersHint: string;
+  dashboard: string;
+  ledger: string;
+  settings: string;
 
+  // Confirmations
   deleteFolderTitle: (name: string) => string;
   deleteFolderDesc: string;
   deleteFileTitle: (name: string) => string;
@@ -24,12 +29,17 @@ export type Translations = {
   deleteTransactionDesc: (name: string) => string;
   cancel: string;
   delete: string;
+  confirm: string;
+  yes: string;
+  no: string;
 
+  // Main panel / transactions
   addTransaction: string;
   transactions: (n: number) => string;
   noTransactionsYet: string;
   noTransactionsHint: string;
 
+  // Table columns
   colName: string;
   colIncome: string;
   colExpense: string;
@@ -37,31 +47,124 @@ export type Translations = {
   colDate: string;
   colDescription: string;
   colActions: string;
+  colCategory: string;
+  colCurrency: string;
+  colDueDate: string;
+  colPaid: string;
 
+  // Totals
   totalIncome: string;
   totalExpense: string;
   totalProfit: string;
+  total: string;
 
+  // Dialog
   editTransaction: string;
   saveChanges: string;
 
+  // Form labels
   labelName: string;
   labelIncome: string;
   labelExpense: string;
   labelDate: string;
   labelDescription: string;
   labelProfitAuto: string;
+  labelCategory: string;
+  labelCurrency: string;
+  labelDueDate: string;
+  labelIsPaid: string;
+  labelReceipt: string;
   optional: string;
 
+  // Placeholders
   placeholderName: string;
   placeholderNotes: string;
 
+  // Validation
   nameRequired: string;
   mustBeNonNegative: string;
   dateRequired: string;
 
+  // Empty state
   noLedgerSelected: string;
   selectFileHint: string;
+
+  // Search & filters
+  searchPlaceholder: string;
+  filterToday: string;
+  filterThisWeek: string;
+  filterThisMonth: string;
+  filterCustomRange: string;
+  filterAll: string;
+  dateFrom: string;
+  dateTo: string;
+  clearFilters: string;
+  noResults: string;
+
+  // Categories
+  categoryFood: string;
+  categoryRent: string;
+  categoryShopping: string;
+  categorySalary: string;
+  categoryCar: string;
+  categoryOther: string;
+  allCategories: string;
+
+  // Export
+  exportExcel: string;
+  exportPDF: string;
+  exportedOn: string;
+
+  // Dashboard
+  dashboardTitle: string;
+  monthlyOverview: string;
+  recentActivity: string;
+  noRecentActivity: string;
+  incomeVsExpense: string;
+  profitTrend: string;
+  byCategory: string;
+  thisMonth: string;
+  allTime: string;
+
+  // Dark mode
+  darkMode: string;
+  lightMode: string;
+
+  // PIN
+  pinTitle: string;
+  pinSubtitle: string;
+  pinEnter: string;
+  pinWrong: string;
+  pinSetTitle: string;
+  pinSetSubtitle: string;
+  pinConfirmTitle: string;
+  pinMismatch: string;
+  pinEnabled: string;
+  pinDisabled: string;
+  pinSetNew: string;
+  pinRemove: string;
+  pinLock: string;
+
+  // Receipt
+  uploadReceipt: string;
+  viewReceipt: string;
+  removeReceipt: string;
+  receiptUploaded: string;
+
+  // Reminders
+  remindersTitle: string;
+  dueToday: string;
+  dueSoon: string;
+  overdue: string;
+  markPaid: string;
+  paid: string;
+  unpaid: string;
+
+  // Settings
+  security: string;
+  appearance: string;
+  language: string;
+  currency: string;
 };
 
 const en: Translations = {
@@ -77,6 +180,9 @@ const en: Translations = {
   fileNamePlaceholder: "File name...",
   noFoldersYet: "No folders yet.",
   noFoldersHint: "Click + to create one.",
+  dashboard: "Dashboard",
+  ledger: "Ledger",
+  settings: "Settings",
 
   deleteFolderTitle: (name) => `Delete folder "${name}"?`,
   deleteFolderDesc: "This will permanently delete this folder and all its files and transactions.",
@@ -86,6 +192,9 @@ const en: Translations = {
   deleteTransactionDesc: (name) => `This will permanently remove "${name}" from this ledger.`,
   cancel: "Cancel",
   delete: "Delete",
+  confirm: "Confirm",
+  yes: "Yes",
+  no: "No",
 
   addTransaction: "Add Transaction",
   transactions: (n) => `${n} transaction${n !== 1 ? "s" : ""}`,
@@ -99,20 +208,30 @@ const en: Translations = {
   colDate: "Date",
   colDescription: "Description",
   colActions: "Actions",
+  colCategory: "Category",
+  colCurrency: "Currency",
+  colDueDate: "Due Date",
+  colPaid: "Paid",
 
   totalIncome: "Total Income",
   totalExpense: "Total Expense",
   totalProfit: "Total Profit",
+  total: "Total",
 
   editTransaction: "Edit Transaction",
   saveChanges: "Save Changes",
 
   labelName: "Name",
-  labelIncome: "Income ($)",
-  labelExpense: "Expense ($)",
+  labelIncome: "Income",
+  labelExpense: "Expense",
   labelDate: "Date",
   labelDescription: "Description",
   labelProfitAuto: "Profit (auto)",
+  labelCategory: "Category",
+  labelCurrency: "Currency",
+  labelDueDate: "Due Date",
+  labelIsPaid: "Paid",
+  labelReceipt: "Receipt",
   optional: "optional",
 
   placeholderName: "e.g. Monthly salary",
@@ -124,6 +243,74 @@ const en: Translations = {
 
   noLedgerSelected: "No Ledger Selected",
   selectFileHint: "Select a file from the sidebar to view transactions, or create a new one.",
+
+  searchPlaceholder: "Search by name, description or date...",
+  filterToday: "Today",
+  filterThisWeek: "This Week",
+  filterThisMonth: "This Month",
+  filterCustomRange: "Custom Range",
+  filterAll: "All",
+  dateFrom: "From",
+  dateTo: "To",
+  clearFilters: "Clear",
+  noResults: "No transactions match your filters.",
+
+  categoryFood: "Food",
+  categoryRent: "Rent",
+  categoryShopping: "Shopping",
+  categorySalary: "Salary",
+  categoryCar: "Car",
+  categoryOther: "Other",
+  allCategories: "All Categories",
+
+  exportExcel: "Export Excel",
+  exportPDF: "Export PDF",
+  exportedOn: "Exported on",
+
+  dashboardTitle: "Dashboard",
+  monthlyOverview: "Monthly Overview",
+  recentActivity: "Recent Activity",
+  noRecentActivity: "No recent activity",
+  incomeVsExpense: "Income vs Expense",
+  profitTrend: "Profit Trend",
+  byCategory: "By Category",
+  thisMonth: "This Month",
+  allTime: "All Time",
+
+  darkMode: "Dark Mode",
+  lightMode: "Light Mode",
+
+  pinTitle: "App Locked",
+  pinSubtitle: "Enter your 4-digit PIN to continue",
+  pinEnter: "Unlock",
+  pinWrong: "Incorrect PIN. Try again.",
+  pinSetTitle: "Set PIN",
+  pinSetSubtitle: "Enter a 4-digit PIN",
+  pinConfirmTitle: "Confirm PIN",
+  pinMismatch: "PINs don't match. Try again.",
+  pinEnabled: "PIN protection enabled",
+  pinDisabled: "PIN protection removed",
+  pinSetNew: "Set PIN Lock",
+  pinRemove: "Remove PIN",
+  pinLock: "Lock App",
+
+  uploadReceipt: "Upload Receipt",
+  viewReceipt: "View Receipt",
+  removeReceipt: "Remove",
+  receiptUploaded: "Receipt attached",
+
+  remindersTitle: "Reminders",
+  dueToday: "Due today",
+  dueSoon: "Due soon",
+  overdue: "Overdue",
+  markPaid: "Mark paid",
+  paid: "Paid",
+  unpaid: "Unpaid",
+
+  security: "Security",
+  appearance: "Appearance",
+  language: "Language",
+  currency: "Currency",
 };
 
 const fa: Translations = {
@@ -139,6 +326,9 @@ const fa: Translations = {
   fileNamePlaceholder: "نام فایل...",
   noFoldersYet: "هنوز پوشه‌ای وجود ندارد.",
   noFoldersHint: "برای ایجاد پوشه، + را کلیک کنید.",
+  dashboard: "داشبورد",
+  ledger: "دفتر",
+  settings: "تنظیمات",
 
   deleteFolderTitle: (name) => `حذف پوشه "${name}"؟`,
   deleteFolderDesc: "این عمل پوشه و تمام فایل‌ها و تراکنش‌های آن را برای همیشه حذف می‌کند.",
@@ -148,6 +338,9 @@ const fa: Translations = {
   deleteTransactionDesc: (name) => `تراکنش "${name}" برای همیشه از این دفتر حذف می‌شود.`,
   cancel: "انصراف",
   delete: "حذف",
+  confirm: "تأیید",
+  yes: "بله",
+  no: "خیر",
 
   addTransaction: "افزودن تراکنش",
   transactions: (n) => `${n} تراکنش`,
@@ -161,20 +354,30 @@ const fa: Translations = {
   colDate: "تاریخ",
   colDescription: "توضیحات",
   colActions: "عملیات",
+  colCategory: "دسته‌بندی",
+  colCurrency: "ارز",
+  colDueDate: "سررسید",
+  colPaid: "پرداخت شده",
 
   totalIncome: "مجموع درآمد",
   totalExpense: "مجموع هزینه",
   totalProfit: "مجموع سود",
+  total: "جمع",
 
   editTransaction: "ویرایش تراکنش",
   saveChanges: "ذخیره تغییرات",
 
   labelName: "نام",
-  labelIncome: "درآمد ($)",
-  labelExpense: "هزینه ($)",
+  labelIncome: "درآمد",
+  labelExpense: "هزینه",
   labelDate: "تاریخ",
   labelDescription: "توضیحات",
   labelProfitAuto: "سود (خودکار)",
+  labelCategory: "دسته‌بندی",
+  labelCurrency: "ارز",
+  labelDueDate: "سررسید",
+  labelIsPaid: "پرداخت شده",
+  labelReceipt: "رسید",
   optional: "اختیاری",
 
   placeholderName: "مثال: حقوق ماهانه",
@@ -186,6 +389,74 @@ const fa: Translations = {
 
   noLedgerSelected: "دفتری انتخاب نشده",
   selectFileHint: "یک فایل را از نوار کناری انتخاب کنید، یا یک فایل جدید بسازید.",
+
+  searchPlaceholder: "جستجو بر اساس نام، توضیحات یا تاریخ...",
+  filterToday: "امروز",
+  filterThisWeek: "این هفته",
+  filterThisMonth: "این ماه",
+  filterCustomRange: "بازه دلخواه",
+  filterAll: "همه",
+  dateFrom: "از",
+  dateTo: "تا",
+  clearFilters: "پاک کردن",
+  noResults: "هیچ تراکنشی با فیلترهای شما مطابقت ندارد.",
+
+  categoryFood: "غذا",
+  categoryRent: "اجاره",
+  categoryShopping: "خرید",
+  categorySalary: "حقوق",
+  categoryCar: "ماشین",
+  categoryOther: "سایر",
+  allCategories: "همه دسته‌ها",
+
+  exportExcel: "خروجی اکسل",
+  exportPDF: "خروجی PDF",
+  exportedOn: "تاریخ خروجی",
+
+  dashboardTitle: "داشبورد",
+  monthlyOverview: "نمای ماهانه",
+  recentActivity: "فعالیت اخیر",
+  noRecentActivity: "فعالیت اخیری وجود ندارد",
+  incomeVsExpense: "درآمد در مقابل هزینه",
+  profitTrend: "روند سود",
+  byCategory: "بر اساس دسته‌بندی",
+  thisMonth: "این ماه",
+  allTime: "همه زمان‌ها",
+
+  darkMode: "حالت تاریک",
+  lightMode: "حالت روشن",
+
+  pinTitle: "برنامه قفل است",
+  pinSubtitle: "برای ادامه رمز ۴ رقمی خود را وارد کنید",
+  pinEnter: "باز کردن قفل",
+  pinWrong: "رمز اشتباه است. دوباره تلاش کنید.",
+  pinSetTitle: "تنظیم رمز",
+  pinSetSubtitle: "یک رمز ۴ رقمی وارد کنید",
+  pinConfirmTitle: "تأیید رمز",
+  pinMismatch: "رمزها یکسان نیستند. دوباره تلاش کنید.",
+  pinEnabled: "قفل رمز فعال شد",
+  pinDisabled: "قفل رمز حذف شد",
+  pinSetNew: "تنظیم قفل رمز",
+  pinRemove: "حذف رمز",
+  pinLock: "قفل کردن برنامه",
+
+  uploadReceipt: "بارگذاری رسید",
+  viewReceipt: "مشاهده رسید",
+  removeReceipt: "حذف",
+  receiptUploaded: "رسید پیوست شد",
+
+  remindersTitle: "یادآوری‌ها",
+  dueToday: "سررسید امروز",
+  dueSoon: "سررسید نزدیک",
+  overdue: "معوق",
+  markPaid: "علامت‌گذاری به عنوان پرداخت شده",
+  paid: "پرداخت شده",
+  unpaid: "پرداخت نشده",
+
+  security: "امنیت",
+  appearance: "ظاهر",
+  language: "زبان",
+  currency: "ارز",
 };
 
 export const translations: Record<Lang, Translations> = { en, fa };
@@ -228,4 +499,16 @@ export function useLang() {
   const ctx = useContext(LangContext);
   if (!ctx) throw new Error("useLang must be used within LanguageProvider");
   return ctx;
+}
+
+export function getCategoryLabel(cat: string, t: Translations): string {
+  const map: Record<string, string> = {
+    food: t.categoryFood,
+    rent: t.categoryRent,
+    shopping: t.categoryShopping,
+    salary: t.categorySalary,
+    car: t.categoryCar,
+    other: t.categoryOther,
+  };
+  return map[cat] ?? cat;
 }

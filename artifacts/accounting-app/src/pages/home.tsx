@@ -1,14 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect, ComponentType } from 'react';
 import { useAccounting } from '@/hooks/use-accounting';
 import { Sidebar } from '@/components/layout/sidebar';
 import { MainPanel } from '@/components/layout/main-panel';
 import { LedgerFile, Folder } from '@/lib/types';
 import { useLang } from '@/lib/i18n';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { Button } from '@/components/ui/button';
+import { Menu, FolderOpen } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+type View = 'dashboard' | 'ledger';
 
 export default function Home() {
-  const { folders, isLoaded, ...actions } = useAccounting();
+  const { folders, isLoaded, allTransactions, ...actions } = useAccounting();
   const [selectedFileId, setSelectedFileId] = useState<string | null>(null);
+  const [view, setView] = useState<View>('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { t } = useLang();
+  const isMobile = useIsMobile();
 
   if (!isLoaded) return null;
 
@@ -26,33 +35,113 @@ export default function Home() {
     }
   }
 
+  const handleSelectFile = (id: string) => {
+    setSelectedFileId(id);
+    setView('ledger');
+    if (isMobile) setSidebarOpen(false);
+  };
+
   return (
     <div className="flex h-screen w-full bg-background overflow-hidden">
-      <Sidebar
-        folders={folders}
-        selectedFileId={selectedFileId}
-        onSelectFile={setSelectedFileId}
-        actions={actions}
-      />
-      <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-card border-s border-border shadow-sm z-10">
-        {selectedFile && selectedFolder ? (
-          <MainPanel
-            folderId={selectedFolder.id}
-            file={selectedFile}
-            actions={actions}
-          />
-        ) : (
-          <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground p-8 text-center space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-folder-open text-primary"><path d="m6 14 1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2"/></svg>
-            </div>
-            <div>
-              <h2 className="text-xl font-medium text-foreground">{t.noLedgerSelected}</h2>
-              <p className="mt-1 max-w-sm mx-auto">{t.selectFileHint}</p>
-            </div>
+
+      {/* Mobile overlay */}
+      {isMobile && sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <div className={cn(
+        "shrink-0 h-full z-50 transition-transform duration-300",
+        isMobile
+          ? cn("fixed inset-y-0 start-0 w-72", sidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full")
+          : "relative"
+      )}>
+        <Sidebar
+          folders={folders}
+          selectedFileId={selectedFileId}
+          onSelectFile={handleSelectFile}
+          activeView={view}
+          onChangeView={(v) => { setView(v); if (isMobile) setSidebarOpen(false); }}
+          actions={actions}
+        />
+      </div>
+
+      {/* Main area */}
+      <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
+
+        {/* Mobile header */}
+        {isMobile && (
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-card shrink-0">
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setSidebarOpen(true)}>
+              <Menu className="w-5 h-5" />
+            </Button>
+            <span className="font-semibold text-sm">{t.appName}</span>
+            {selectedFile && view === 'ledger' && (
+              <span className="text-xs text-muted-foreground truncate">/ {selectedFile.name}</span>
+            )}
           </div>
         )}
-      </main>
+
+        {/* Content */}
+        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-card border-s border-border z-10">
+          {view === 'dashboard' ? (
+            <DashboardView allTransactions={allTransactions} folders={folders} actions={actions} />
+          ) : (
+            <>
+              {selectedFile && selectedFolder ? (
+                <MainPanel
+                  folderId={selectedFolder.id}
+                  file={selectedFile}
+                  actions={actions}
+                />
+              ) : (
+                <EmptyLedger t={t} />
+              )}
+            </>
+          )}
+        </main>
+      </div>
     </div>
   );
+}
+
+function EmptyLedger({ t }: { t: ReturnType<typeof useLang>['t'] }) {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground p-8 text-center space-y-4">
+      <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
+        <FolderOpen className="w-8 h-8 text-primary" />
+      </div>
+      <div>
+        <h2 className="text-xl font-medium text-foreground">{t.noLedgerSelected}</h2>
+        <p className="mt-1 max-w-sm mx-auto">{t.selectFileHint}</p>
+      </div>
+    </div>
+  );
+}
+
+// Lazy-loaded dashboard view
+function DashboardView(_props: {
+  allTransactions: ReturnType<typeof useAccounting>['allTransactions'];
+  folders: Folder[];
+  actions: object;
+}) {
+  type DashboardComponent = ComponentType<Record<string, never>>;
+  const [Dashboard, setDashboard] = useState<DashboardComponent | null>(null);
+
+  useEffect(() => {
+    import('@/pages/dashboard').then((m) => setDashboard(() => m.default as DashboardComponent));
+  }, []);
+
+  if (!Dashboard) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return <Dashboard />;
 }

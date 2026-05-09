@@ -1,44 +1,76 @@
-# [Project name]
+# Ledger — Bilingual Accounting App
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A professional full-featured bilingual (English/Persian RTL) accounting web app. All data stored in localStorage with a cloud-ready hook abstraction.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/accounting-app run dev` — run the app (port assigned via $PORT)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- React 19 + Vite 7
+- Tailwind CSS v4 + shadcn/ui components
+- recharts (dashboard charts)
+- date-fns (date filtering)
+- xlsx + jspdf + jspdf-autotable (export)
+- lucide-react (icons)
+- Vazirmatn font (Persian RTL via Google Fonts)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/accounting-app/src/`
+  - `lib/types.ts` — Transaction, Folder, LedgerFile types (with category, currency, receipt, dueDate, isPaid)
+  - `lib/i18n.tsx` — LanguageProvider + useLang hook + 60+ translation keys (EN + FA)
+  - `lib/theme.tsx` — ThemeProvider + useTheme hook (dark/light)
+  - `lib/pin.tsx` — PinProvider + usePin hook (4-digit hash PIN lock)
+  - `lib/export.ts` — exportToExcel / exportToPDF helpers
+  - `hooks/use-accounting.ts` — all CRUD for folders, files, transactions + allTransactions derived value
+  - `pages/home.tsx` — root layout with sidebar + dashboard/ledger tab switching + mobile responsive
+  - `pages/dashboard.tsx` — full-featured dashboard with recharts charts
+  - `components/layout/sidebar.tsx` — file tree, dark mode toggle, lang toggle, settings, PIN
+  - `components/layout/main-panel.tsx` — full-featured ledger with search, filters, categories, export
+  - `components/layout/pin-lock.tsx` — PinLock overlay + PinSettings component
+
+## Features
+
+- **Dashboard**: summary cards (income/expense/profit/count), monthly area chart, profit trend line chart, category pie chart, reminders/due-dates panel, recent activity
+- **Ledger**: search bar, date filters (All/Today/Week/Month/Custom), category filter, export (Excel/PDF), transaction form with category/currency/due-date/receipt upload/paid status, totals footer, mobile card view
+- **Sidebar**: folder/file tree, drag-free inline rename, dark mode toggle, language toggle (EN/FA), settings collapsible with PIN management
+- **PIN Lock**: 4-digit PIN overlay with numpad, shake animation on wrong PIN, PIN settings in sidebar
+- **Dark Mode**: CSS variable-based dark theme, persisted in localStorage
+- **Bilingual**: all strings in English + Persian, RTL layout for Persian, Vazirmatn font
+
+## Data Storage
+
+- All data in localStorage:
+  - `accounting-data` — folders/files/transactions
+  - `accounting-theme` — light/dark
+  - `accounting-lang` — en/fa
+  - `accounting-pin-hash` — hashed 4-digit PIN
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- `useAccounting` hook is the single source of truth — swap localStorage → API without touching UI components
+- Dashboard lazy-loaded via dynamic import (code splitting)
+- All transaction fields optional for backwards compatibility with pre-upgrade data
+- Category/currency are typed string unions (extensible)
+- PIN stored as simple hash (not bcrypt) — client-only app, no server-side verification needed
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Bilingual EN/FA is first-class, not an afterthought
+- All localStorage keys prefixed with `accounting-`
+- Mobile-first responsive design
+- No external API calls — fully offline capable
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Clearing localStorage resets to seed data (useful for dev/demo)
+- When switching from old localStorage data format, new fields (category, currency) default to "other"/"CAD"
+- Dashboard and home both call `useAccounting()` — two separate React state instances that independently read from localStorage
 
 ## Pointers
 

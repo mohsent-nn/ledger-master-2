@@ -1,3 +1,13 @@
+export type Category =
+  | "food"
+  | "rent"
+  | "shopping"
+  | "salary"
+  | "car"
+  | "other";
+
+export type Currency = "CAD" | "USD" | "IRR";
+
 export type Transaction = {
   id: string;
   name: string;
@@ -6,6 +16,11 @@ export type Transaction = {
   profit: number;
   date: string;
   description: string;
+  category: Category;
+  currency: Currency;
+  receiptUrl?: string;
+  dueDate?: string;
+  isPaid?: boolean;
 };
 
 export type LedgerFile = {
