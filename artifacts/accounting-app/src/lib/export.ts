@@ -1,7 +1,7 @@
 import * as XLSX from "xlsx";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import { Transaction, LedgerFile } from "./types";
+import { Transaction, LedgerFile, ExchangeTransaction } from "./types";
 import { Translations } from "./i18n";
 
 function formatCurrency(n: number) {
@@ -83,4 +83,26 @@ export function exportToPDF(file: LedgerFile, t: Translations) {
   });
 
   doc.save(`${file.name}.pdf`);
+}
+
+export function exportExchangeToExcel(transactions: ExchangeTransaction[], t: Translations): boolean {
+  if (transactions.length === 0) return false;
+
+  const rows = transactions.map((tx) => ({
+    [t.exColDate]: tx.date,
+    [t.exColCustomer]: tx.customerName,
+    [t.exColType]: tx.type === "buy" ? t.exBuy : t.exSell,
+    [t.exColCurrency]: tx.currency,
+    [t.exColAmount]: tx.amount,
+    [t.exColRate]: tx.rate,
+    [t.exColTotalIRR]: tx.totalIRR,
+    [t.exColPaymentStatus]: tx.paymentStatus === "paid" ? t.exPaid : t.exUnpaid,
+    [t.colDescription]: tx.description,
+  }));
+
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Exchange");
+  XLSX.writeFile(wb, "exchange-ledger.xlsx");
+  return true;
 }

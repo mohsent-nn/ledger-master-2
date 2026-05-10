@@ -202,6 +202,8 @@ export type Translations = {
   exRatePositive: string;
   exPaid: string;
   exUnpaid: string;
+  exExportExcel: string;
+  exNoRecordsToExport: string;
 };
 
 const en: Translations = {
@@ -384,6 +386,8 @@ const en: Translations = {
   exRatePositive: "Rate must be greater than 0",
   exPaid: "Paid",
   exUnpaid: "Unpaid",
+  exExportExcel: "Export Excel",
+  exNoRecordsToExport: "No exchange records to export.",
 };
 
 const fa: Translations = {
@@ -566,6 +570,8 @@ const fa: Translations = {
   exRatePositive: "نرخ باید بزرگتر از صفر باشد",
   exPaid: "پرداخت شده",
   exUnpaid: "پرداخت نشده",
+  exExportExcel: "خروجی اکسل",
+  exNoRecordsToExport: "رکوردی برای خروجی وجود ندارد.",
 };
 
 export const translations: Record<Lang, Translations> = { en, fa };

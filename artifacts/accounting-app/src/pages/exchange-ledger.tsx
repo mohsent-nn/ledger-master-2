@@ -46,7 +46,10 @@ import {
   CheckCircle2,
   Clock,
   X,
+  FileDown,
 } from 'lucide-react';
+import { toast } from 'sonner';
+import { exportExchangeToExcel } from '@/lib/export';
 import { cn } from '@/lib/utils';
 
 const EXCHANGE_CURRENCIES: ExchangeCurrency[] = ['USD', 'EUR', 'AED', 'GBP', 'CAD', 'TRY'];
@@ -172,6 +175,11 @@ export default function ExchangeLedger() {
 
   const hasFilters = search || typeFilter !== 'all' || currencyFilter !== 'all';
 
+  const handleExportExcel = () => {
+    const ok = exportExchangeToExcel(transactions, t);
+    if (!ok) toast.info(t.exNoRecordsToExport);
+  };
+
   return (
     <div className="flex flex-col h-full overflow-hidden bg-background">
 
@@ -186,10 +194,16 @@ export default function ExchangeLedger() {
             }
           </p>
         </div>
-        <Button onClick={openAdd} className="gap-2 shrink-0">
-          <Plus className="w-4 h-4" />
-          {t.exAddTransaction}
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button variant="outline" onClick={handleExportExcel} className="gap-2">
+            <FileDown className="w-4 h-4" />
+            {t.exExportExcel}
+          </Button>
+          <Button onClick={openAdd} className="gap-2">
+            <Plus className="w-4 h-4" />
+            {t.exAddTransaction}
+          </Button>
+        </div>
       </div>
 
       {/* Summary Cards */}
