@@ -521,7 +521,7 @@ export function MainPanel({ folderId, file, actions }: Props) {
                     className="group hover:bg-muted/40 transition-colors"
                   >
                     <td className="px-4 py-3.5 font-medium text-foreground">{tx.name}
-                      {tx.receiptUrl && <FileText className="inline w-3 h-3 ml-1.5 text-muted-foreground" title={t.receiptUploaded} />}
+                      {tx.receiptUrl && <span title={t.receiptUploaded}><FileText className="inline w-3 h-3 ml-1.5 text-muted-foreground" /></span>}
                     </td>
                     <td className="px-4 py-3.5">
                       <Badge variant="outline" className={cn("text-[11px] font-medium border shadow-sm", categoryColors[tx.category])}>

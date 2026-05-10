@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Menu, FolderOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type View = 'dashboard' | 'ledger';
+type View = 'dashboard' | 'ledger' | 'exchange';
 
 export default function Home() {
   const { folders, isLoaded, allTransactions, ...actions } = useAccounting();
@@ -89,6 +89,8 @@ export default function Home() {
         <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-card border-s border-border z-10">
           {view === 'dashboard' ? (
             <DashboardView allTransactions={allTransactions} folders={folders} actions={actions} />
+          ) : view === 'exchange' ? (
+            <ExchangeView />
           ) : (
             <>
               {selectedFile && selectedFolder ? (
@@ -120,6 +122,26 @@ function EmptyLedger({ t }: { t: ReturnType<typeof useLang>['t'] }) {
       </div>
     </div>
   );
+}
+
+// Lazy-loaded exchange view
+function ExchangeView() {
+  type ExchangeComponent = ComponentType<Record<string, never>>;
+  const [Exchange, setExchange] = useState<ExchangeComponent | null>(null);
+
+  useEffect(() => {
+    import('@/pages/exchange-ledger').then((m) => setExchange(() => m.default as ExchangeComponent));
+  }, []);
+
+  if (!Exchange) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return <Exchange />;
 }
 
 // Lazy-loaded dashboard view

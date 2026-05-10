@@ -165,6 +165,43 @@ export type Translations = {
   appearance: string;
   language: string;
   currency: string;
+
+  // Exchange Ledger
+  exchangeLedger: string;
+  exColDate: string;
+  exColCustomer: string;
+  exColType: string;
+  exColCurrency: string;
+  exColAmount: string;
+  exColRate: string;
+  exColTotalIRR: string;
+  exColPaymentStatus: string;
+  exBuy: string;
+  exSell: string;
+  exTotalBuy: string;
+  exTotalSell: string;
+  exProfit: string;
+  exAddTransaction: string;
+  exEditTransaction: string;
+  exSearchPlaceholder: string;
+  exFilterAllTypes: string;
+  exAllCurrencies: string;
+  exNoTransactions: string;
+  exNoTransactionsHint: string;
+  exNoResults: string;
+  exDeleteTitle: string;
+  exDeleteDesc: (name: string) => string;
+  exLabelCustomer: string;
+  exLabelType: string;
+  exLabelAmount: string;
+  exLabelRate: string;
+  exLabelTotalIRR: string;
+  exLabelPaymentStatus: string;
+  exCustomerRequired: string;
+  exAmountPositive: string;
+  exRatePositive: string;
+  exPaid: string;
+  exUnpaid: string;
 };
 
 const en: Translations = {
@@ -311,6 +348,42 @@ const en: Translations = {
   appearance: "Appearance",
   language: "Language",
   currency: "Currency",
+
+  exchangeLedger: "Exchange Ledger",
+  exColDate: "Date",
+  exColCustomer: "Customer",
+  exColType: "Type",
+  exColCurrency: "Currency",
+  exColAmount: "Amount",
+  exColRate: "Rate (IRR)",
+  exColTotalIRR: "Total (IRR)",
+  exColPaymentStatus: "Payment",
+  exBuy: "Buy",
+  exSell: "Sell",
+  exTotalBuy: "Total Buy",
+  exTotalSell: "Total Sell",
+  exProfit: "Profit",
+  exAddTransaction: "Add Record",
+  exEditTransaction: "Edit Record",
+  exSearchPlaceholder: "Search by customer name...",
+  exFilterAllTypes: "All Types",
+  exAllCurrencies: "All Currencies",
+  exNoTransactions: "No exchange records yet",
+  exNoTransactionsHint: "Click \"Add Record\" to log your first currency exchange.",
+  exNoResults: "No records match your filters.",
+  exDeleteTitle: "Delete record?",
+  exDeleteDesc: (name) => `This will permanently remove the record for "${name}".`,
+  exLabelCustomer: "Customer Name",
+  exLabelType: "Transaction Type",
+  exLabelAmount: "Amount",
+  exLabelRate: "Rate (per unit in IRR)",
+  exLabelTotalIRR: "Total in IRR (auto)",
+  exLabelPaymentStatus: "Payment Status",
+  exCustomerRequired: "Customer name is required",
+  exAmountPositive: "Amount must be greater than 0",
+  exRatePositive: "Rate must be greater than 0",
+  exPaid: "Paid",
+  exUnpaid: "Unpaid",
 };
 
 const fa: Translations = {
@@ -457,6 +530,42 @@ const fa: Translations = {
   appearance: "ظاهر",
   language: "زبان",
   currency: "ارز",
+
+  exchangeLedger: "دفتر صرافی",
+  exColDate: "تاریخ",
+  exColCustomer: "مشتری",
+  exColType: "نوع",
+  exColCurrency: "ارز",
+  exColAmount: "مقدار",
+  exColRate: "نرخ (تومان)",
+  exColTotalIRR: "جمع (تومان)",
+  exColPaymentStatus: "پرداخت",
+  exBuy: "خرید",
+  exSell: "فروش",
+  exTotalBuy: "جمع خرید",
+  exTotalSell: "جمع فروش",
+  exProfit: "سود",
+  exAddTransaction: "افزودن رکورد",
+  exEditTransaction: "ویرایش رکورد",
+  exSearchPlaceholder: "جستجو بر اساس نام مشتری...",
+  exFilterAllTypes: "همه انواع",
+  exAllCurrencies: "همه ارزها",
+  exNoTransactions: "هنوز رکوردی وجود ندارد",
+  exNoTransactionsHint: "برای ثبت اولین معامله ارزی، «افزودن رکورد» را کلیک کنید.",
+  exNoResults: "هیچ رکوردی با فیلترهای شما مطابقت ندارد.",
+  exDeleteTitle: "حذف رکورد؟",
+  exDeleteDesc: (name) => `رکورد مربوط به "${name}" برای همیشه حذف می‌شود.`,
+  exLabelCustomer: "نام مشتری",
+  exLabelType: "نوع تراکنش",
+  exLabelAmount: "مقدار",
+  exLabelRate: "نرخ (به ازای هر واحد به تومان)",
+  exLabelTotalIRR: "جمع به تومان (خودکار)",
+  exLabelPaymentStatus: "وضعیت پرداخت",
+  exCustomerRequired: "نام مشتری الزامی است",
+  exAmountPositive: "مقدار باید بزرگتر از صفر باشد",
+  exRatePositive: "نرخ باید بزرگتر از صفر باشد",
+  exPaid: "پرداخت شده",
+  exUnpaid: "پرداخت نشده",
 };
 
 export const translations: Record<Lang, Translations> = { en, fa };

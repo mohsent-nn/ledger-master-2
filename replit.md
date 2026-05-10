@@ -38,6 +38,7 @@ A professional full-featured bilingual (English/Persian RTL) accounting web app.
 
 - **Dashboard**: summary cards (income/expense/profit/count), monthly area chart, profit trend line chart, category pie chart, reminders/due-dates panel, recent activity
 - **Ledger**: search bar, date filters (All/Today/Week/Month/Custom), category filter, export (Excel/PDF), transaction form with category/currency/due-date/receipt upload/paid status, totals footer, mobile card view
+- **Exchange Ledger**: dedicated buy/sell currency tracking with date, customer, type (Buy/Sell), currency (USD/EUR/AED/GBP/CAD/TRY), amount, rate, auto-calculated Total IRR, payment status; search by customer, filter by type and currency, summary cards (Total Buy/Sell/Profit), totals footer
 - **Sidebar**: folder/file tree, drag-free inline rename, dark mode toggle, language toggle (EN/FA), settings collapsible with PIN management
 - **PIN Lock**: 4-digit PIN overlay with numpad, shake animation on wrong PIN, PIN settings in sidebar
 - **Dark Mode**: CSS variable-based dark theme, persisted in localStorage
@@ -46,7 +47,8 @@ A professional full-featured bilingual (English/Persian RTL) accounting web app.
 ## Data Storage
 
 - All data in localStorage:
-  - `accounting-data` — folders/files/transactions
+  - `accounting-data-v2` — folders/files/transactions
+  - `exchange-data` — exchange ledger transactions
   - `accounting-theme` — light/dark
   - `accounting-lang` — en/fa
   - `accounting-pin-hash` — hashed 4-digit PIN

@@ -34,3 +34,20 @@ export type Folder = {
   name: string;
   files: LedgerFile[];
 };
+
+export type ExchangeTransactionType = 'buy' | 'sell';
+export type ExchangePaymentStatus = 'paid' | 'unpaid';
+export type ExchangeCurrency = 'USD' | 'EUR' | 'AED' | 'GBP' | 'CAD' | 'TRY';
+
+export type ExchangeTransaction = {
+  id: string;
+  date: string;
+  customerName: string;
+  type: ExchangeTransactionType;
+  currency: ExchangeCurrency;
+  amount: number;
+  rate: number;
+  totalIRR: number;
+  paymentStatus: ExchangePaymentStatus;
+  description: string;
+};

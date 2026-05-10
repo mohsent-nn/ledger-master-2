@@ -20,6 +20,7 @@ import {
   Lock,
   LayoutDashboard,
   BookOpen,
+  ArrowLeftRight,
   Settings,
 } from "lucide-react";
 import {
@@ -44,7 +45,7 @@ import { useTheme } from "@/lib/theme";
 import { usePin } from "@/lib/pin";
 import { PinSettings } from "@/components/layout/pin-lock";
 
-type View = 'dashboard' | 'ledger';
+type View = 'dashboard' | 'ledger' | 'exchange';
 
 type Actions = {
   addFolder: (name: string) => void;
@@ -179,6 +180,20 @@ export function Sidebar({ folders, selectedFileId, onSelectFile, activeView, onC
         >
           <BookOpen className="w-3.5 h-3.5" />
           {t.ledger}
+        </button>
+        <button
+          onClick={() => onChangeView('exchange')}
+          className={cn(
+            "flex-1 flex items-center justify-center gap-1.5 h-8 rounded-md text-xs font-medium transition-colors",
+            activeView === 'exchange'
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+          data-testid="nav-exchange"
+        >
+          <ArrowLeftRight className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">{t.exchangeLedger.split(' ')[0]}</span>
+          <span className="sm:hidden">FX</span>
         </button>
       </div>
 
