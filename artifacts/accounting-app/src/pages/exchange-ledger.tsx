@@ -97,8 +97,6 @@ export default function ExchangeLedger() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
 
-  if (!isLoaded) return null;
-
   const computedTotalIRR = (parseFloat(form.amount) || 0) * (parseFloat(form.rate) || 0);
 
   const filtered = useMemo(() => {
@@ -110,6 +108,8 @@ export default function ExchangeLedger() {
       return matchSearch && matchType && matchCurrency;
     });
   }, [transactions, search, typeFilter, currencyFilter]);
+
+  if (!isLoaded) return null;
 
   const filteredBuyIRR = filtered.filter(t => t.type === 'buy').reduce((s, t) => s + t.totalIRR, 0);
   const filteredSellIRR = filtered.filter(t => t.type === 'sell').reduce((s, t) => s + t.totalIRR, 0);
