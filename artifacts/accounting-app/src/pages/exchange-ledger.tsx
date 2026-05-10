@@ -49,7 +49,7 @@ import {
   FileDown,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { exportExchangeToExcel } from '@/lib/export';
+import { exportExchangeToExcel, exportExchangeToPDF } from '@/lib/export';
 import { cn } from '@/lib/utils';
 
 const EXCHANGE_CURRENCIES: ExchangeCurrency[] = ['USD', 'EUR', 'AED', 'GBP', 'CAD', 'TRY'];
@@ -180,6 +180,11 @@ export default function ExchangeLedger() {
     if (!ok) toast.info(t.exNoRecordsToExport);
   };
 
+  const handleExportPDF = () => {
+    const ok = exportExchangeToPDF(transactions, t);
+    if (!ok) toast.info(t.exNoRecordsToExport);
+  };
+
   return (
     <div className="flex flex-col h-full overflow-hidden bg-background">
 
@@ -198,6 +203,10 @@ export default function ExchangeLedger() {
           <Button variant="outline" onClick={handleExportExcel} className="gap-2">
             <FileDown className="w-4 h-4" />
             {t.exExportExcel}
+          </Button>
+          <Button variant="outline" onClick={handleExportPDF} className="gap-2">
+            <FileDown className="w-4 h-4" />
+            {t.exExportPDF}
           </Button>
           <Button onClick={openAdd} className="gap-2">
             <Plus className="w-4 h-4" />

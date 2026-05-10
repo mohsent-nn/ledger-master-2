@@ -85,6 +85,68 @@ export function exportToPDF(file: LedgerFile, t: Translations) {
   doc.save(`${file.name}.pdf`);
 }
 
+export function exportExchangeToPDF(transactions: ExchangeTransaction[], t: Translations): boolean {
+  if (transactions.length === 0) return false;
+
+  const doc = new jsPDF({ orientation: "landscape" });
+
+  doc.setFontSize(16);
+  doc.text(t.exchangeLedger, 14, 15);
+  doc.setFontSize(10);
+  doc.text(`${t.exportedOn}: ${new Date().toLocaleDateString()}`, 14, 22);
+
+  const totalBuyIRR = transactions.filter((tx) => tx.type === "buy").reduce((s, tx) => s + tx.totalIRR, 0);
+  const totalSellIRR = transactions.filter((tx) => tx.type === "sell").reduce((s, tx) => s + tx.totalIRR, 0);
+
+  const head = [[
+    t.exColDate,
+    t.exColCustomer,
+    t.exColType,
+    t.exColCurrency,
+    t.exColAmount,
+    t.exColRate,
+    t.exColTotalIRR,
+    t.exColPaymentStatus,
+    t.colDescription,
+  ]];
+
+  const body = transactions.map((tx) => [
+    tx.date,
+    tx.customerName,
+    tx.type === "buy" ? t.exBuy : t.exSell,
+    tx.currency,
+    formatCurrency(tx.amount),
+    formatCurrency(tx.rate),
+    formatCurrency(tx.totalIRR),
+    tx.paymentStatus === "paid" ? t.exPaid : t.exUnpaid,
+    tx.description,
+  ]);
+
+  body.push([
+    t.total,
+    "",
+    "",
+    "",
+    "",
+    `${t.exTotalBuy}: ${formatCurrency(totalBuyIRR)}`,
+    `${t.exTotalSell}: ${formatCurrency(totalSellIRR)}`,
+    "",
+    "",
+  ]);
+
+  autoTable(doc, {
+    head,
+    body,
+    startY: 28,
+    styles: { fontSize: 8 },
+    headStyles: { fillColor: [30, 140, 140] },
+    foot: [],
+  });
+
+  doc.save("exchange-ledger.pdf");
+  return true;
+}
+
 export function exportExchangeToExcel(transactions: ExchangeTransaction[], t: Translations): boolean {
   if (transactions.length === 0) return false;
 

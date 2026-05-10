@@ -203,6 +203,7 @@ export type Translations = {
   exPaid: string;
   exUnpaid: string;
   exExportExcel: string;
+  exExportPDF: string;
   exNoRecordsToExport: string;
 };
 
@@ -387,6 +388,7 @@ const en: Translations = {
   exPaid: "Paid",
   exUnpaid: "Unpaid",
   exExportExcel: "Export Excel",
+  exExportPDF: "Export PDF",
   exNoRecordsToExport: "No exchange records to export.",
 };
 
@@ -571,6 +573,7 @@ const fa: Translations = {
   exPaid: "پرداخت شده",
   exUnpaid: "پرداخت نشده",
   exExportExcel: "خروجی اکسل",
+  exExportPDF: "خروجی PDF",
   exNoRecordsToExport: "رکوردی برای خروجی وجود ندارد.",
 };
 
